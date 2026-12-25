@@ -1,0 +1,37 @@
+thuc_nghiem:
+  ten: "cifar10_noniid_dirichlet"
+  seed: 42
+  thiet_bi: "auto"
+
+du_lieu:
+  ten: "cifar10"
+  thu_muc: "./du_lieu/raw"
+  phan_phoi: "dirichlet"
+  dirichlet_alpha: 0.5        # mức non-IID vừa phải (có thể giảm xuống 0.1 cho non-IID nặng)
+  so_lop_moi_client: 2
+  so_mau_toi_thieu: 10
+
+mo_hinh:
+  ten: "resnet20"
+  so_lop: 10
+
+hoc_lien_ket:
+  so_client: 60               # khớp cấu hình bài báo SHARE
+  client_moi_vong: 20
+  so_vong: 100
+  local_epochs: 5
+  batch_size: 64
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  su_dung_secagg: true
+
+tan_cong:
+  loai: "none"
+  ty_le_doc_hai: 0.2
+  he_so_dao_dau: 10.0         # SHARE đánh giá mức -10*delta và -100*delta
+  he_so_scaling: 10.0
+  nhan_muc_tieu: 0
+
+phong_thu:
+  loai: "fedavg"

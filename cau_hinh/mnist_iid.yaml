@@ -1,0 +1,37 @@
+thuc_nghiem:
+  ten: "mnist_iid_baseline"
+  seed: 42
+  thiet_bi: "auto"            # "auto" sẽ tự chọn cuda nếu có, ngược lại dùng cpu
+
+du_lieu:
+  ten: "mnist"                # mnist | cifar10
+  thu_muc: "./du_lieu/raw"
+  phan_phoi: "iid"            # iid | dirichlet | theo_lop
+  dirichlet_alpha: 0.5        # chỉ dùng khi phan_phoi == "dirichlet"
+  so_lop_moi_client: 2        # chỉ dùng khi phan_phoi == "theo_lop"
+  so_mau_toi_thieu: 10
+
+mo_hinh:
+  ten: "cnn_mnist"            # cnn_mnist | resnet20
+  so_lop: 10
+
+hoc_lien_ket:
+  so_client: 20
+  client_moi_vong: 10
+  so_vong: 30
+  local_epochs: 2
+  batch_size: 32
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0
+  su_dung_secagg: true
+
+tan_cong:
+  loai: "none"                # none | label_flipping | sign_flipping | backdoor_scaling
+  ty_le_doc_hai: 0.0          # ví dụ: 0.1, 0.2, 0.3
+  he_so_dao_dau: 1.0          # dùng cho sign_flipping (-k * delta)
+  he_so_scaling: 1.0          # dùng cho backdoor_scaling (gamma)
+  nhan_muc_tieu: 0            # nhãn đích cho backdoor
+
+phong_thu:
+  loai: "fedavg"              # fedavg | share | fedgt | cai_tien

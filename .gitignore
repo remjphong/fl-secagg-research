@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+du_lieu/raw/
+ket_qua/*.pt
+ket_qua/*.pth
+.DS_Store
