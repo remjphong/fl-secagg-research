@@ -1,0 +1,29 @@
+
+1. Label-Flipping (Tấn công tráo nhãn)
+
+• Phân loại: Untargeted Data Poisoning (Đầu độc dữ liệu không mục tiêu – nhằm phá hoại chung).
+• Mục đích: Làm giảm độ chính xác tổng thể của mô hình toàn cục (Global Model), khiến mô hình dự đoán sai bét trên mọi dữ liệu.
+• Cơ chế & Cách thức:
+	• Kẻ tấn công (Client độc hại) không can thiệp vào thuật toán hay trọng số, mà chỉ sửa đổi dữ liệu huấn luyện cục bộ của chính mình.
+	• Chúng giữ nguyên đặc trưng (ảnh, văn bản...) nhưng đổi nhãn (label) sang một lớp khác một cách ngẫu nhiên hoặc có chủ đích (ví dụ: đổi tất cả nhãn ảnh "số 1" thành "số 7", nhãn "chó" thành "mèo").
+	• Client độc hại huấn luyện mô hình trên tập dữ liệu sai lệch này rồi gửi bản cập nhật (gradient/trọng số) lên Server như bình thường.
+
+///
+2. Sign-Flipping Attack (Tấn công đảo dấu)
+
+• Phân loại: Untargeted Model Poisoning (Đầu độc mô hình không mục tiêu – nhằm phá hoại chung).
+• Mục đích: Đẩy quá trình hội tụ của mô hình đi ngược hướng, làm mô hình toàn cục không thể học được hoặc sụp đổ hoàn toàn.
+• Cơ chế & Cách thức:
+	• Kẻ tấn công huấn luyện mô hình cục bộ một cách bình thường trên dữ liệu của mình để tính ra vector cập nhật (gradient) Delta w.
+	• Trước khi gửi lên Server, chúng nhân vector cập nhật đó với một hằng số âm (ví dụ: -1 hoặc -5), biến Delta w thành -gammaDelta w (-yΔw).
+	• Thay vì đi xuống đáy của hàm mất mát (giảm sai số), bản cập nhật này kéo mô hình toàn cục leo ngược lên đỉnh (tăng sai số cực đại) khi Server thực hiện phép cộng trung bình (như FedAvg).
+
+///
+3. Backdoor + Scaling / Model Replacement (Tấn công cửa sau kết hợp phóng đại)
+
+• Phân loại: Targeted Model Poisoning (Đầu độc mô hình có mục tiêu – nhắm vào một hành vi cụ thể).
+• Mục đích: Giữ cho mô hình hoạt động bình thường với dữ liệu sạch (để tránh bị phát hiện), nhưng sẽ dự đoán sai theo ý muốn của kẻ tấn công khi gặp một "dấu hiệu kích hoạt" (trigger) bí mật.
+• Cơ chế & Cách thức:
+	• Bước 1 (Cài Backdoor): Kẻ tấn công chèn một mẫu đặc biệt (trigger, ví dụ: một ô vuông nhỏ ở góc ảnh) vào dữ liệu huấn luyện và gán cho nó một nhãn mục tiêu (ví dụ: ảnh biển báo "Dừng lại" có gắn ô vuông nhỏ -> gán nhãn "Tốc độ tối đa 80km/h").
+	• Bước 2 (Scaling - Phóng đại / Thay thế mô hình): Vì trong FL có hàng trăm Client cùng gửi cập nhật, bản cập nhật độc hại của 1 Client sẽ bị pha loãng khi Server lấy trung bình. Để khắc phục, kẻ tấn công nhân bản cập nhật của mình với một hệ số phóng đại rất lớn (tỷ lệ thuận với tổng số Client).
+	• Khi Server cộng trung bình, bản cập nhật khổng lồ này sẽ áp đảo tất cả các Client sạch khác, ghi đè (thay thế) hoàn toàn mô hình toàn cục bằng mô hình đã dính cửa sau của kẻ tấn công.
