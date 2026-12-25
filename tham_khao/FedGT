@@ -1,0 +1,11 @@
+paper: https://arxiv.org/pdf/2305.05506
+
+web: https://arxiv.org/abs/2305.05506
+
+github: https://github.com/johanos1/FedGT
+
+cơ chế cốt lõi: Xếp n client vào m nhóm chồng lấn theo ma trận phân bổ A, chạy SecAgg trong từng nhóm, kiểm thử mô hình tổng nhóm để tạo vector kết quả t, rồi giải mã (Forward-Backward trên Trellis) để tìm và loại client độc hại (2 biến thể: FedGT-Δ và FedGT-n̂)
+ 
+tập dữ liệu: MNIST, CIFAR-10, ISIC2019
+
+Bối cảnh & Tấn công trong bài báo: Cross-silo FL; đánh giá cả Targeted và Untargeted data-poisoning; so sánh với FedAvg, RFA (Geometric Median) và Multi-Krum

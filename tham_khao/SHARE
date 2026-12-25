@@ -1,0 +1,11 @@
+paper: https://arxiv.org/pdf/2110.02940
+
+web: https://arxiv.org/abs/2110.02940
+
+github: 
+
+cơ chế cốt lõi: Chia ngẫu nhiên n client thành các cụm tách rời kích thước m, chạy SecAgg trong từng cụm, sau đó áp dụng thuật toán bền vững (Trimmed Mean hoặc Zeno++) lên các đại diện cụm; lặp lại chia cụm ngẫu nhiên (random reclustering) R lần mỗi vòng
+ 
+tập dữ liệu: CIFAR-10 (n = 60 hoặc n = 100 clients)
+
+Bối cảnh & Tấn công trong bài báo: Kiểm thử trực tiếp Label-Flipping (đổi nhãn y sang 9 - y) và Scaled Sign-Flipping (-10Δ, -100Δ) với nhiều kích thước cụm m và số vòng R

@@ -1,0 +1,15 @@
+1. MNIST (IID & Non-IID bằng Dirichlet α ∈ {0.1, 0.5}):
+- Đặc điểm: Chạy nhanh trên CPU/Colab.
+- Mục đích: Dùng để kiểm chứng độ chính xác của thuật toán SecAgg, ma trận nhóm của FedGT, 
+giải mã Trellis và debug cả 3 kiểu tấn công.
+
+2. CIFAR-10 (IID & Non-IID bằng Dirichlet α ∈ {0.1, 0.5}):
+- Đặc điểm: Là giao điểm của cả FedGT lẫn SHARE.
+- Mục đích: Bắt buộc có để so sánh trực tiếp kết quả tái lập và đánh giá đầy đủ các 
+kiểu tấn công: Label-Flipping, Sign-Flipping và Backdoor + Scaling 
+(Model Replacement - dán patch trigger ở góc ảnh).
+
+3. ISIC2019 (Tùy chọn mở rộng ở giai đoạn cuối):
+- Đặc điểm: Tập ảnh y tế Non-IID tự nhiên từ FedGT.
+- Mục đích: Nếu GPU và thời gian cho phép, việc chạy thêm tập dữ liệu này sẽ giúp bài báo 
+nghiên cứu đạt chuẩn rất cao về tính thực tế cross-silo.
