@@ -1,0 +1,14 @@
+du_lieu,phan_phoi,tan_cong,ty_le_doc_hai,phong_thu,secagg,so_vong,clean_acc_cuoi,clean_acc_max,suy_giam_acc,asr_cuoi,up_tb_mib,up_tong_mib,down_tb_mib,thoi_gian_tb_s,precision_loai,recall_loai
+mnist,iid,none,0.0,fedavg,True,8,98.96,98.96,0.0,N/A,44.41,355.25,22.21,11.82,0.0,0.0
+mnist,iid,label_flipping,0.2,fedavg,True,8,89.12,98.81,9.84,N/A,44.41,355.25,22.21,11.4,0.0,0.0
+mnist,iid,label_flipping,0.2,share,True,8,96.46,98.73,2.5,N/A,44.41,355.25,22.2,11.15,0.0,0.0
+mnist,iid,label_flipping,0.2,fedgt,True,8,98.93,98.93,0.03,N/A,170.96,1367.68,22.21,12.01,1.0,0.923
+mnist,iid,label_flipping,0.2,cai_tien,True,8,98.87,98.87,0.09,N/A,138.77,1110.13,22.21,11.61,0.419,1.0
+mnist,iid,sign_flipping,0.2,fedavg,True,8,11.24,11.24,87.72,N/A,44.41,355.25,22.21,11.93,0.0,0.0
+mnist,iid,sign_flipping,0.2,share,True,8,34.61,97.65,64.35,N/A,44.41,355.25,22.2,11.61,0.0,0.0
+mnist,iid,sign_flipping,0.2,fedgt,True,8,98.65,98.77,0.31,N/A,171.52,1372.12,22.21,12.15,1.0,0.846
+mnist,iid,sign_flipping,0.2,cai_tien,True,8,98.94,98.94,0.02,N/A,144.32,1154.54,22.21,12.84,0.565,1.0
+mnist,iid,backdoor_scaling,0.2,fedavg,True,8,98.96,98.96,0.0,99.98,44.41,355.25,22.21,12.53,0.0,0.0
+mnist,iid,backdoor_scaling,0.2,share,True,8,99.03,99.03,-0.07,99.91,44.41,355.25,22.2,12.31,0.0,0.0
+mnist,iid,backdoor_scaling,0.2,fedgt,True,8,98.88,98.88,0.08,1.72,170.41,1363.24,22.21,13.73,0.923,0.923
+mnist,iid,backdoor_scaling,0.2,cai_tien,True,8,98.88,98.88,0.08,0.09,129.33,1034.64,22.21,12.8,0.448,1.0
