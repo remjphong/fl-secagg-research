@@ -145,7 +145,7 @@ class ServerFL:
             )
 
         # Tổng hợp cập nhật qua cơ chế phòng thủ (kèm SecAgg hộp đen nếu bật)
-        delta_toan_cuc, meta_agg = self.co_che_phong_thu.tong_hop(  # type: ignore[attr-defined]
+        tham_so_tong_hop = dict(
             client_ids=selected_ids,
             danh_sach_delta=danh_sach_delta,
             danh_sach_so_mau=danh_sach_so_mau,
@@ -154,6 +154,9 @@ class ServerFL:
             secagg=self.secagg,
             dung_trong_so_mau=True,
         )
+        if getattr(self.co_che_phong_thu, "can_global_state", False):
+            tham_so_tong_hop["global_state"] = global_state
+        delta_toan_cuc, meta_agg = self.co_che_phong_thu.tong_hop(**tham_so_tong_hop)  # type: ignore[attr-defined]
 
         self.bo_do_chi_phi.ghi_nhan_giao_tiep(
             byte_len=int(meta_agg.get("byte_len", 0)),

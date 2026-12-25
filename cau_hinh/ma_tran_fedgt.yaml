@@ -1,0 +1,30 @@
+fedgt:
+  # Cấu trúc ma trận phân bổ nhóm chồng lấn A (m hàng x n cột)
+  so_nhom: 10                     # m: số nhóm kiểm thử (nên >= số client tham gia/vòng để giải mã rõ)
+  kich_thuoc_nhom: 3              # w: số client trong mỗi nhóm (bắt buộc >= 2 để bảo toàn SecAgg)
+
+  # Chế độ kiểm thử nhóm để tạo vector hội chứng t in {0, 1}^m:
+  # - "validation": sát bài báo gốc FedGT (đánh giá mô hình nhóm trên tập validation sạch tại server)
+  # - "cap_nhat": không cần tập validation (phân tích L2-norm & Cosine của các vectơ tổng hợp nhóm)
+  # - "ket_hop": gắn cờ nhóm nếu bất thường theo validation HOẶC theo không gian cập nhật
+  che_do_kiem_thu: "validation"
+
+  # Ngưỡng cho chế độ "validation" (so sánh với top nhóm sạch tốt nhất)
+  so_mau_validation: 500          # số mẫu tách ra từ tập kiểm thử sạch làm server validation set
+  ty_le_nhom_tham_chieu: 0.3      # tỷ lệ nhóm tốt nhất dùng làm mốc tham chiếu (tránh hỏng khi >50% nhóm nhiễm)
+  nguong_sut_acc: 3.0             # gắn cờ nếu val_acc thấp hơn mốc tham chiếu > 3.0 điểm %
+  ty_le_tang_loss: 1.5            # gắn cờ nếu val_loss > 1.5 * loss mốc tham chiếu
+
+  # Ngưỡng cho chế độ "cap_nhat" (không cần validation)
+  ty_le_norm_toi_da: 1.6          # gắn cờ nếu L2-norm nhóm > 1.6 * norm nhóm tham chiếu
+  nguong_cosine: 0.3              # gắn cờ nếu độ tương đồng cosine < 0.3
+
+  # Bộ giải mã xác suất hậu nghiệm Belief Propagation (2 biến thể của FedGT)
+  bien_the: "fedgt_delta"         # "fedgt_delta" (theo ngưỡng xác suất) | "fedgt_nhat" (loại top-n_hat)
+  nguong_delta: 0.5               # dùng cho fedgt_delta: loại client nếu P(doc_hai | t) > nguong_delta
+  so_client_loai_nhat: 2          # dùng cho fedgt_nhat: luôn loại đúng n_hat client nghi ngờ nhất
+  prior_doc_hai: 0.2              # xác suất tiên nghiệm một client là độc hại
+  ty_le_duong_tinh_gia: 0.05      # P(t_i = 1 | nhóm sạch)
+  ty_le_am_tinh_gia: 0.05         # P(t_i = 0 | nhóm có >=1 client độc hại)
+  so_vong_lap_bp: 30
+  seed: 42
